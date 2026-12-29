@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import '@angular/compiler';
 import { FirestoreService } from '../firestore.service';
 import { LocalstorageService } from '../localstorage.service';
-import { CommonModule } from '@angular/common';
+
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 @Component({
-  selector: 'app-list',
-  templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css'],
-  standalone: true,
-  imports: [MatListModule, CommonModule, MatCardModule, MatButtonModule],
+    selector: 'app-list',
+    templateUrl: './list.component.html',
+    styleUrls: ['./list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatListModule, MatCardModule, MatButtonModule]
 })
 export class ListComponent implements OnInit {
   fireservice: FirestoreService;
