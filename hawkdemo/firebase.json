@@ -2,8 +2,10 @@
   "hosting": [
     {
       "target": "hawkdemo",
-      "source": ".",
-      "frameworksBackend": {}
+      "public": "dist/hawkdemo/browser",
+      "predeploy": ["npm run build"],
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [{ "source": "**", "destination": "/index.html" }]
     }
   ]
 }
